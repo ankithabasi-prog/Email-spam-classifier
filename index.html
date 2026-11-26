@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MailGuard | Spam Classifier</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">M</span>
+            MailGuard
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#analyzer" class="nav-link">✉ Email Analyzer</a>
+            <a href="#history" class="nav-link">↻ Analysis History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="security-card">
+                <span>✓</span>
+                <div>
+                    <strong>Your inbox, safer.</strong>
+                    <p>Analyze suspicious emails.</p>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Ankitha</strong>
+                    <small>Free account</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <p class="small-title">EMAIL SECURITY</p>
+                <h1>Spam Classifier</h1>
+            </div>
+
+            <div class="header-actions">
+                <span class="status">● System Ready</span>
+                <button id="themeButton" class="theme-button">☾</button>
+            </div>
+        </header>
+
+        <!-- Welcome -->
+        <section class="welcome" id="dashboard">
+            <div>
+                <h2>Welcome back, Ankitha! ✨</h2>
+                <p>Keep your inbox clean and secure.</p>
+            </div>
+
+            <button class="primary-button" id="newAnalysis">
+                + New Analysis
+            </button>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Analyzed</p>
+                <h2 id="totalCount">128</h2>
+                <small>Emails checked</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Spam Detected</p>
+                <h2 class="danger" id="spamCount">34</h2>
+                <small>Suspicious emails</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Not Spam</p>
+                <h2 class="success" id="legitCount">94</h2>
+                <small>Legitimate emails</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Model Confidence</p>
+                <h2>96.8%</h2>
+                <small>Average confidence</small>
+            </div>
+
+        </section>
+
+        <!-- Analyzer and Safety Guide -->
+        <section class="content-grid">
+
+            <!-- Email Analyzer -->
+            <div class="card" id="analyzer">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">QUICK CHECK</span>
+                        <h2>Analyze an Email</h2>
+                        <p>Enter the email content below.</p>
+                    </div>
+                </div>
+
+                <form id="emailForm">
+
+                    <label for="subject">Email Subject</label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Enter email subject"
+                    >
+
+                    <label for="emailMessage">Email Message</label>
+
+                    <textarea
+                        id="emailMessage"
+                        rows="7"
+                        placeholder="Paste your email message here..."
+                        required
+                    ></textarea>
+
+                    <p class="input-note">
+                        ℹ Do not enter passwords or sensitive information.
+                    </p>
+
+                    <div class="form-buttons">
+                        <button type="button" class="secondary-button" id="clearButton">
+                            Clear
+                        </button>
+
+                        <button type="submit" class="primary-button">
+                            ✨ Analyze Email
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- Prediction Result -->
+                <div id="result" class="result hidden"></div>
+
+            </div>
+
+            <!-- Safety Guide -->
+            <div class="card safety-card">
+
+                <span class="section-label">SAFETY GUIDE</span>
+
+                <h2>What We Look For</h2>
+
+                <div class="safety-item">
+                    <span class="safety-icon orange">!</span>
+                    <div>
+                        <h4>Urgent Language</h4>
+                        <p>Messages that pressure you to act immediately.</p>
+                    </div>
+                </div>
+
+                <div class="safety-item">
+                    <span class="safety-icon blue">↗</span>
+                    <div>
+                        <h4>Suspicious Links</h4>
+                        <p>Unexpected links and unusual website addresses.</p>
+                    </div>
+                </div>
+
+                <div class="safety-item">
+                    <span class="safety-icon purple">☆</span>
+                    <div>
+                        <h4>Unusual Offers</h4>
+                        <p>Unexpected prizes, money, and rewards.</p>
+                    </div>
+                </div>
+
+                <div class="safety-message">
+                    <strong>Stay Safe</strong>
+                    <p>
+                        Never share passwords or open unexpected attachments.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- History -->
+        <section class="card history-card" id="history">
+
+            <div class="section-heading history-heading">
+                <div>
+                    <span class="section-label">YOUR ACTIVITY</span>
+                    <h2>Recent Analysis</h2>
+                    <p>Previously analyzed emails.</p>
+                </div>
+            </div>
+
+            <div class="history-controls">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search email subject..."
+                >
+
+                <select id="filterSelect">
+                    <option value="all">All Results</option>
+                    <option value="spam">Spam</option>
+                    <option value="legit">Not Spam</option>
+                </select>
+
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Email Subject</th>
+                            <th>Result</th>
+                            <th>Confidence</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="empty-message hidden">
+                No matching emails found.
+            </p>
+
+        </section>
+
+        <footer>
+            <p>© 2026 MailGuard | Email Spam Classifier</p>
+            <p>Frontend Demo</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

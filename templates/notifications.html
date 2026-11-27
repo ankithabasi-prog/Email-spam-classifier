@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Notifications{% endblock %}{% block content %}
+<h1>Notifications</h1><div class="card">{% for n in items %}<p>{{ n.msg }}<br><span class="mute small">{{ n.created.strftime('%d %b %Y, %H:%M') }}</span></p>{% else %}<p class="mute">You're all caught up.</p>{% endfor %}</div>
+{% endblock %}

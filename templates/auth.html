@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="card auth"><h1>{{ {'login':'Log in','register':'Create your account','forgot':'Reset your password','reset':'Choose a new password'}[kind] }}</h1>
+<form method="post">
+{% if kind=='register' %}<label for="username">Username</label><input id="username" name="username" required maxlength="40">{% endif %}
+{% if kind in ('login','register','forgot') %}<label for="email">Email</label><input id="email" type="email" name="email" required>{% endif %}
+{% if kind!='forgot' %}<label for="password">{{ 'New password' if kind=='reset' else 'Password' }}</label><input id="password" type="password" name="password" required minlength="{{ 1 if kind=='login' else 8 }}">{% endif %}
+<p><button>{{ {'login':'Log in','register':'Create account','forgot':'Create reset link','reset':'Save password'}[kind] }}</button></p></form>
+<p class="small mute">{% if kind=='login' %}<a href="{{ url_for('forgot') }}">Forgot password?</a> · <a href="{{ url_for('register') }}">Create an account</a>
+{% elif kind=='register' %}Already registered? <a href="{{ url_for('login') }}">Log in</a>{% else %}<a href="{{ url_for('login') }}">Back to log in</a>{% endif %}</p></div>
+{% endblock %}

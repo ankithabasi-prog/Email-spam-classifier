@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Admin{% endblock %}{% block content %}
+<h1>Admin dashboard</h1><div class="grid"><div class="card stat"><b>{{ counts.users }}</b><span>Users</span></div><div class="card stat"><b>{{ counts.analyses }}</b><span>Analyses</span></div>
+<div class="card stat"><b>{{ counts.feedback }}</b><span>Feedback items</span></div><div class="card stat"><b>{{ counts.wrong }}</b><span>Marked wrong</span></div></div>
+<div class="card wrap"><h2>Users</h2><table><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.email }}</td><td>{{ 'Admin' if u.is_admin else 'User' }}</td><td>{{ 'Active' if u.active else 'Disabled' }}</td>
+<td>{% if u.id!=current_user.id %}<form method="post" style="display:flex;gap:6px">
+<button class="ghost sm" formaction="{{ url_for('admin_user',id=u.id,action='toggle') }}">{{ 'Disable' if u.active else 'Enable' }}</button>
+<button class="ghost sm" formaction="{{ url_for('admin_user',id=u.id,action='admin') }}">{{ 'Remove admin' if u.is_admin else 'Make admin' }}</button>
+<button class="danger sm" formaction="{{ url_for('admin_user',id=u.id,action='delete') }}" onclick="return confirm('Delete this user and their history?')">Delete</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+<div class="card wrap"><h2>Feedback</h2><table><tr><th>When</th><th>User</th><th>Email</th><th>Verdict</th><th>Comment</th></tr>
+{% for f in feedback %}<tr><td>{{ f.created.strftime('%d %b %H:%M') }}</td><td>{{ f.user.username if f.user }}</td><td><a href="{{ url_for('result',id=f.analysis_id) }}">#{{ f.analysis_id }} ({{ f.analysis.label }})</a></td>
+<td>{{ 'Correct' if f.is_correct else 'Should be ' ~ f.correct_label }}</td><td>{{ f.comment }}</td></tr>{% else %}<tr><td colspan="5" class="mute">No feedback yet.</td></tr>{% endfor %}</table></div>
+<div class="card wrap"><h2>Recent activity</h2><table>{% for a in activity %}<tr><td>{{ a.created.strftime('%d %b %H:%M') }}</td><td>{{ a.user.username }}</td><td>{{ (a.subject or a.body)[:50] }}</td><td>{{ a.label }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

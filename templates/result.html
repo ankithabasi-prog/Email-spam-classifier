@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Result{% endblock %}{% block content %}
+<div class="card"><div class="row"><div><span class="tag {{ a.label|replace(' ','') }}">{{ a.label }}</span><div class="big">{{ '%.1f'|format(a.score*100) }}%</div><span class="mute">spam probability</span></div>
+<div style="flex:3"><div class="meter" style="--p:{{ a.score*100 }}"><i></i></div><div class="small mute" style="display:flex;justify-content:space-between"><span>Not spam</span><span>Spam</span></div>
+<p class="small mute">Model score {{ '%.0f'|format(d.ml*100) }}%, blended with rule checks for keywords, links and sender ({{ '%.0f'|format(d.heuristic*100) }}%).</p></div></div></div>
+<div class="card"><h2>{{ a.subject or '(no subject)' }}</h2>{% if a.sender %}<p class="mute small">From: {{ a.sender }}</p>{% endif %}<div class="body">{{ a.body|hl(stems) }}</div><p class="small mute">Highlighted words pushed the prediction toward spam.</p></div>
+<div class="two"><div class="card"><h2>Why this result</h2><div class="wrap"><table><tr><th>Word or phrase</th><th>Effect</th></tr>
+{% for e in d.explain %}<tr><td>{{ e.term }}</td><td class="{{ 'pos' if e.weight>0 else 'neg' }}">{{ 'Toward spam' if e.weight>0 else 'Toward not spam' }} ({{ e.weight }})</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Suspicious patterns</h2>{% for k in d.keywords %}<p><b>{{ k.category }}</b><br>{{ k.matches|join(', ') }}</p>{% else %}<p class="mute">No suspicious keywords found.</p>{% endfor %}</div></div>
+<div class="two"><div class="card"><h2>Links</h2>{% for l in d.links %}<p><b>{{ l.url[:60] }}</b> <span class="tag {{ 'Spam' if l.risk!='Low' else 'NotSpam' }}">{{ l.risk }} risk</span></p>
+{% if l.flags %}<ul class="plain small">{% for f in l.flags %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}{% else %}<p class="mute">No links in this email.</p>{% endfor %}</div>
+<div class="card"><h2>Sender</h2>{% if not a.sender %}<p class="mute">No sender entered.</p>{% elif d.sender %}<ul class="plain">{% for f in d.sender %}<li>{{ f }}</li>{% endfor %}</ul>{% else %}<p>No suspicious sender traits found.</p>{% endif %}</div></div>
+<div class="card"><h2>Was this correct?</h2>{% if a.feedbacks %}<p class="mute">You said: {{ 'correct' if a.feedbacks[0].is_correct else 'wrong, should be ' ~ a.feedbacks[0].correct_label }}.</p>{% endif %}
+<form method="post" action="{{ url_for('feedback',id=a.id) }}"><div class="row"><input name="comment" maxlength="500" placeholder="Comment (optional)">
+<button class="fit" name="correct" value="yes">Yes, correct</button><button class="fit danger" name="correct" value="no">No, it's wrong</button></div></form></div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Bulk analysis{% endblock %}{% block content %}
+<h1>Bulk analysis</h1><div class="card"><form method="post" enctype="multipart/form-data"><label for="file">CSV file (max 500 rows)</label><input id="file" type="file" name="file" accept=".csv" required>
+<p><button>Classify all</button></p></form>
+<p class="small mute">Required column: <b>message</b> (or body / text). Optional columns: <b>subject</b>, <b>sender</b>. Results open in History, where you can filter and export them.</p></div>
+{% endblock %}

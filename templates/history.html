@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}History{% endblock %}{% block content %}
+<h1>Analysis history</h1><form class="card" method="get"><div class="row">
+<div><label for="q">Search</label><input id="q" name="q" value="{{ qs.get('q','') }}"></div>
+<div><label for="label">Result</label><select id="label" name="label"><option value="">All</option>{% for o in ['Spam','Not Spam'] %}<option {{ 'selected' if qs.get('label')==o }}>{{ o }}</option>{% endfor %}</select></div>
+<div><label for="from">From</label><input id="from" type="date" name="from" value="{{ qs.get('from','') }}"></div><div><label for="to">To</label><input id="to" type="date" name="to" value="{{ qs.get('to','') }}"></div>
+<div><label for="min">Min spam %</label><input id="min" type="number" min="0" max="100" name="min" value="{{ qs.get('min','') }}"></div>
+<div><label for="max">Max spam %</label><input id="max" type="number" min="0" max="100" name="max" value="{{ qs.get('max','') }}"></div>
+<button class="fit">Filter</button><a class="btn ghost fit" href="{{ url_for('export', **qs) }}">Export CSV</a></div></form>
+<div class="card wrap">{% if p.items %}<table><tr><th>Date</th><th>Subject / sender</th><th>Result</th><th>Score</th><th></th></tr>
+{% for a in p.items %}<tr><td>{{ a.created.strftime('%d %b %Y %H:%M') }}</td><td><a href="{{ url_for('result',id=a.id) }}">{{ (a.subject or a.body)[:60] }}</a><br><span class="mute small">{{ a.sender }}</span></td>
+<td><span class="tag {{ a.label|replace(' ','') }}">{{ a.label }}</span>{% if a.feedbacks %}<br><span class="small mute">feedback sent</span>{% endif %}</td><td>{{ '%.0f'|format(a.score*100) }}%</td>
+<td><form method="post" action="{{ url_for('delete_analysis',id=a.id) }}"><button class="ghost sm">Delete</button></form></td></tr>{% endfor %}</table>
+<div class="pager">{% if p.has_prev %}<a class="btn ghost sm" href="{{ url_for('history', page=p.prev_num, **qs) }}">Previous</a>{% endif %}<span class="mute small">Page {{ p.page }} of {{ p.pages or 1 }}</span>
+{% if p.has_next %}<a class="btn ghost sm" href="{{ url_for('history', page=p.next_num, **qs) }}">Next</a>{% endif %}</div>
+{% else %}<p class="mute">No analyses match. <a href="{{ url_for('analyze') }}">Analyze an email</a>.</p>{% endif %}</div>
+{% endblock %}

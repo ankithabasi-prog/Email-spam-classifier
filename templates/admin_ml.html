@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Datasets and models{% endblock %}{% block content %}
+<h1>Datasets and models</h1>
+<div class="card wrap"><h2>Datasets</h2><table><tr><th>Name</th><th>Rows</th><th>Spam</th><th>Added</th><th></th></tr>
+{% for d in datasets %}<tr><td>{{ d.name }}</td><td>{{ d.rows }}</td><td>{{ d.spam_rows }}</td><td>{{ d.created.strftime('%d %b %Y') }}</td>
+<td><form method="post" action="{{ url_for('dataset_delete',id=d.id) }}"><button class="ghost sm">Delete</button></form></td></tr>{% endfor %}</table>
+<form method="post" action="{{ url_for('dataset_upload') }}" enctype="multipart/form-data" class="row" style="margin-top:12px"><div><label for="f">Upload CSV</label><input id="f" type="file" name="file" accept=".csv" required></div><button class="fit">Upload and clean</button></form>
+<p class="small mute">Accepted: a <b>text</b> column (or subject + message, or v2) and a <b>label</b> column (label / category / v1) with spam or ham. Cleaning drops empty rows, duplicates and unknown labels.</p></div>
+<div class="card"><h2>Train a model</h2><form method="post" action="{{ url_for('admin_train') }}" class="row">
+<div><label for="ds">Dataset</label><select id="ds" name="dataset">{% for d in datasets %}<option value="{{ d.id }}">{{ d.name }}</option>{% endfor %}</select></div>
+<div><label for="al">Algorithm</label><select id="al" name="algo"><option value="logistic_regression">Logistic Regression</option><option value="naive_bayes">Naive Bayes</option></select></div>
+<div class="fit"><label><input type="checkbox" name="feedback" style="width:auto"> Include user corrections</label></div><button class="fit">Train and evaluate</button></form></div>
+<div class="card wrap"><h2>Trained models</h2><table><tr><th>#</th><th>Algorithm</th><th>Dataset</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>Confusion matrix<br><span class="small mute">[[TN, FP], [FN, TP]]</span></th><th></th></tr>
+{% for r in runs %}<tr><td>{{ r.id }}</td><td>{{ r.algo }}</td><td>{{ r.dataset_name }}</td><td>{{ '%.1f'|format(r.m.accuracy*100) }}%</td><td>{{ '%.1f'|format(r.m.precision*100) }}%</td><td>{{ '%.1f'|format(r.m.recall*100) }}%</td><td>{{ '%.1f'|format(r.m.f1*100) }}%</td><td>{{ r.m.cm }}</td>
+<td>{% if r.active %}<span class="tag NotSpam">Active</span>{% else %}<form method="post" action="{{ url_for('model_activate',id=r.id) }}"><button class="sm">Activate</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+{% endblock %}

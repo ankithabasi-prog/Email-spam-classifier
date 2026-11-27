@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Statistics{% endblock %}{% block content %}
+<h1>Spam statistics</h1><div class="grid"><div class="card stat"><b>{{ s.total }}</b><span>Total analyzed</span></div><div class="card stat"><b>{{ s.spam }}</b><span>Spam</span></div><div class="card stat"><b>{{ s.ham }}</b><span>Not spam</span></div><div class="card stat"><b>{{ s.rate }}%</b><span>Spam rate</span></div></div>
+<div class="two"><div class="card"><h2>Daily trend</h2><canvas id="a"></canvas></div><div class="card"><h2>Spam vs not spam</h2><canvas id="b"></canvas></div>
+<div class="card"><h2>Spam score distribution</h2><canvas id="c"></canvas></div>
+<div class="card"><h2>Words that flag your spam most</h2>{% for t,n in s.terms %}<p>{{ t }} <span class="mute">({{ n }} emails)</span></p>{% else %}<p class="mute">No spam analyzed yet.</p>{% endfor %}</div></div>
+{% endblock %}{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>const R='#C8102E',G='#1B7F5C';
+new Chart(a,{type:'line',data:{labels:{{ s.days|tojson }},datasets:[{label:'Spam',data:{{ s.d_spam|tojson }},borderColor:R},{label:'Not spam',data:{{ s.d_ham|tojson }},borderColor:G}]},options:{scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+new Chart(b,{type:'doughnut',data:{labels:['Spam','Not spam'],datasets:[{data:[{{ s.spam }},{{ s.ham }}],backgroundColor:[R,G]}]}});
+new Chart(c,{type:'bar',data:{labels:['0-20%','20-40%','40-60%','60-80%','80-100%'],datasets:[{label:'Emails',data:{{ s.buckets|tojson }},backgroundColor:'#7FB3FF'}]},options:{scales:{y:{beginAtZero:true,ticks:{precision:0}}}}})</script>{% endblock %}

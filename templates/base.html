@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}SpamGuard{% endblock %} - SpamGuard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+</head><body>
+<header class="top"><a class="brand" href="{{ url_for('index') }}">SpamGuard</a>
+<button class="menu ghost sm" onclick="document.body.classList.toggle('navopen')" aria-label="Menu">Menu</button>
+<nav>{% if current_user.is_authenticated %}
+<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('analyze') }}">Analyze</a><a href="{{ url_for('bulk') }}">Bulk</a>
+<a href="{{ url_for('history') }}">History</a><a href="{{ url_for('stats') }}">Statistics</a>
+<a href="{{ url_for('notifications') }}">Notifications{% if unread %}<span class="badge-n">{{ unread }}</span>{% endif %}</a>
+{% if current_user.is_admin %}<a href="{{ url_for('admin') }}">Admin</a><a href="{{ url_for('admin_ml') }}">Models</a>{% endif %}
+<a href="{{ url_for('logout') }}">Log out</a>
+{% else %}<a href="{{ url_for('login') }}">Log in</a><a href="{{ url_for('register') }}">Register</a>{% endif %}
+<button class="ghost sm" id="theme" type="button">Light / Dark</button></nav></header>
+<main>{% for c,m in get_flashed_messages(with_categories=true) %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}</main>
+<script>document.getElementById('theme').onclick=()=>{const d=document.documentElement,t=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=t;localStorage.setItem('theme',t)}</script>
+{% block scripts %}{% endblock %}</body></html>

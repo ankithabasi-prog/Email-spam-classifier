@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}{% block content %}
+<h1>Hello, {{ current_user.username }}</h1>
+<div class="grid"><div class="card stat"><b>{{ s.total }}</b><span>Emails analyzed</span></div>
+<div class="card stat"><b style="color:var(--spam)">{{ s.spam }}</b><span>Spam</span></div>
+<div class="card stat"><b style="color:var(--safe)">{{ s.ham }}</b><span>Not spam</span></div>
+<div class="card stat"><b>{{ s.rate }}%</b><span>Spam rate</span></div></div>
+<div class="two"><div class="card"><h2>Last 14 days</h2><canvas id="c"></canvas></div>
+<div class="card"><h2>Recent activity</h2>{% if recent %}<table>{% for a in recent %}<tr><td><a href="{{ url_for('result',id=a.id) }}">{{ (a.subject or a.body)[:40] }}</a><br><span class="mute small">{{ a.created.strftime('%d %b, %H:%M') }}</span></td>
+<td><span class="tag {{ a.label|replace(' ','') }}">{{ a.label }}</span><br><span class="small mute">{{ '%.0f'|format(a.score*100) }}%</span></td></tr>{% endfor %}</table>
+{% else %}<p class="mute">Nothing analyzed yet.</p><a class="btn" href="{{ url_for('analyze') }}">Analyze an email</a>{% endif %}</div></div>
+{% endblock %}{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>new Chart(c,{type:'bar',data:{labels:{{ s.days|tojson }},datasets:[{label:'Spam',data:{{ s.d_spam|tojson }},backgroundColor:'#C8102E'},{label:'Not spam',data:{{ s.d_ham|tojson }},backgroundColor:'#1B7F5C'}]},options:{scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,ticks:{precision:0}}}}})</script>{% endblock %}

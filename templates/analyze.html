@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Analyze{% endblock %}{% block content %}
+<h1>Analyze an email</h1><div class="card"><form method="post">
+<label for="sender">Sender (optional)</label><input id="sender" name="sender" placeholder="PayPal Support &lt;help1234@paypa1-secure.xyz&gt;" value="{{ request.form.sender }}">
+<label for="subject">Subject</label><input id="subject" name="subject" maxlength="300" value="{{ request.form.subject }}">
+<label for="body">Message</label><textarea id="body" name="body">{{ request.form.body }}</textarea>
+<p class="row"><button class="fit">Check email</button><button class="ghost fit" type="button" id="ex">Fill with a spam example</button></p></form></div>
+<script>document.getElementById('ex').addEventListener('click', function () { document.getElementById('sender').value = 'PayPal Support <help1234@paypa1-secure.xyz>'; document.getElementById('subject').value='URGENT: Verify your account now!!!'; document.getElementById('body').value='Dear customer, your account is suspended. Click here http://bit.ly/verify-now within 24 hours to confirm your password and claim your $500 bonus. Guaranteed, no obligation!'}</script>
+{% endblock %} 
